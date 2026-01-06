@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Git Cherry-Pick 工具</title>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Git Cherry-Pick 工具</h1>
+        <p class="subtitle">比较并同步不同分支之间的提交</p>
+      </header>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>仓库</h2>
+        </div>
+        <div class="card-body">
+          <div class="form-group">
+            <label for="repo-path">仓库路径</label>
+            <div class="input-group">
+              <input type="text" id="repo-path" placeholder="请输入仓库路径" />
+              <button id="open-repo-btn" class="btn btn-primary">打开</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>分支选择</h2>
+        </div>
+        <div class="card-body">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="source-branch">源分支</label>
+              <select id="source-branch" disabled>
+                <option value="">请选择源分支</option>
+              </select>
+            </div>
+            <div class="form-group swap-button">
+              <button id="swap-branches-btn" class="btn btn-icon" title="调换分支">⇄</button>
+            </div>
+            <div class="form-group">
+              <label for="target-branch">目标分支</label>
+              <select id="target-branch" disabled>
+                <option value="">请选择目标分支</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>筛选条件</h2>
+        </div>
+        <div class="card-body">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="author-filter">提交人</label>
+              <div class="author-filter-container">
+                <input type="text" id="author-filter" placeholder="输入提交人后按回车添加" />
+                <div id="author-tags" class="author-tags"></div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="start-time">开始时间</label>
+              <input type="datetime-local" id="start-time" />
+            </div>
+            <div class="form-group">
+              <label for="end-time">结束时间</label>
+              <input type="datetime-local" id="end-time" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>操作</h2>
+        </div>
+        <div class="card-body">
+          <div class="action-buttons">
+            <button id="compare-btn" class="btn btn-secondary" disabled>对比</button>
+            <button id="sync-btn" class="btn btn-success" disabled>同步选中</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>未同步的提交</h2>
+          <div class="card-actions">
+            <input type="checkbox" id="select-all" disabled />
+            <label for="select-all">全选</label>
+          </div>
+        </div>
+        <div class="card-body">
+          <div id="commits-list" class="commits-list">
+            <p class="empty-state">暂无提交显示</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>日志</h2>
+        </div>
+        <div class="card-body">
+          <div id="log-output" class="log-output">
+            <p class="log-entry log-info">就绪</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
